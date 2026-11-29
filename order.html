@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточка заказа · Билетное агентство</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="order.js"></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Основная навигация">
+    <a class="brand" href="index.html">Билетное агентство</a>
+    <a href="index.html">Афиша</a>
+    <a href="orders.html">Заказы</a>
+    <a href="admin.html">Администрирование</a>
+  </nav></header>
+  <main class="wrap">
+    <a href="orders.html">К списку заказов</a>
+    <h1 id="order-title">Карточка заказа</h1>
+    <p id="order-info" class="muted"></p>
+    <p id="message" class="message" role="status"></p>
+    <div id="order" class="split" hidden>
+      <section class="panel"><h2>Билеты</h2><div id="tickets"></div></section>
+      <aside class="panel">
+        <p id="status"></p><p>Итого <strong id="total"></strong></p>
+        <button id="pay" type="button" data-action="pay" hidden>Отметить оплату</button>
+        <button id="cancel" type="button" data-action="cancel" class="danger" hidden>Отменить заказ</button>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

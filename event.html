@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Выбор мест · Билетное агентство</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="seats.js"></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Основная навигация">
+    <a class="brand" href="index.html">Билетное агентство</a>
+    <a href="index.html">Афиша</a>
+    <a href="orders.html">Заказы</a>
+    <a href="admin.html">Администрирование</a>
+  </nav></header>
+  <main class="wrap">
+    <a href="index.html">К афише</a>
+    <h1 id="event-name">Выбор мест</h1>
+    <p id="event-info" class="muted"></p>
+    <p id="message" class="message" role="status"></p>
+    <div class="split">
+      <section class="panel">
+        <h2>Схема мест</h2>
+        <label class="check"><input type="checkbox" id="available" disabled> Только свободные</label>
+        <p class="stage">Сцена</p>
+        <div id="seats" class="seat-rows" tabindex="0" aria-label="Места по рядам"></div>
+        <p class="no-available muted">Свободных мест нет.</p>
+        <p class="muted">✓ Выбрано · × Недоступно</p>
+        <p id="count"></p>
+      </section>
+      <aside class="panel">
+        <h2>Выбранные места</h2>
+        <ul id="selection"></ul>
+        <p>Предварительно <strong id="total"></strong></p>
+        <a class="button" id="checkout" hidden>К оформлению</a>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

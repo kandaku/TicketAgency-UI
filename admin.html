@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Администрирование · Билетное агентство</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="Основная навигация">
+    <a class="brand" href="index.html">Билетное агентство</a>
+    <a href="index.html">Афиша</a>
+    <a href="orders.html">Заказы</a>
+    <a href="admin.html">Администрирование</a>
+  </nav></header>
+  <main class="wrap">
+    <h1>Администрирование</h1>
+    <nav class="tabs" aria-label="Справочники">
+      <a href="admin.html?tab=venues">Площадки</a>
+      <a href="admin.html?tab=seats">Места</a>
+      <a href="admin.html?tab=events">Мероприятия</a>
+      <a href="admin.html?tab=ticket-types">Типы билетов</a>
+      <a href="admin.html?tab=customers">Клиенты</a>
+      <a href="admin.html?tab=tickets">Билеты</a>
+      <a href="admin.html?tab=system">Сервис</a>
+    </nav>
+    <p id="message" class="message" role="status"></p>
+    <section id="system" hidden>
+      <h2>Сервис</h2>
+      <button type="button" id="check-api">Проверить API</button>
+      <a id="swagger" class="button secondary">Swagger</a>
+      <a id="spec" class="button secondary">OpenAPI JSON</a>
+    </section>
+    <section id="records" hidden>
+      <div class="toolbar">
+        <h2 id="section-title"></h2>
+        <div><button type="button" id="add" hidden>Добавить</button>
+        <button type="button" id="bulk" class="secondary" hidden>Добавить ряды</button></div>
+      </div>
+      <p id="hint" class="muted" hidden>Укажите тот же тип места, что и в справочнике «Места».</p>
+      <form id="filters" class="filters" action="admin.html" method="get" hidden>
+        <input type="hidden" name="tab">
+        <div id="filter-fields" class="filters"></div>
+        <button>Применить</button>
+      </form>
+      <dialog id="editor" class="panel editor" aria-labelledby="editor-title">
+        <fieldset id="editor-controls">
+          <div class="toolbar">
+            <h3 id="editor-title"></h3>
+            <form method="dialog"><button class="secondary">Закрыть</button></form>
+          </div>
+          <form id="editor-form">
+            <div id="editor-fields" class="fields"></div>
+            <button>Сохранить</button>
+          </form>
+          <div id="ticket-details"></div>
+        </fieldset>
+        <p id="editor-message" class="message" role="status"></p>
+      </dialog>
+      <div class="table-wrap"><table>
+        <thead><tr id="columns"></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <nav id="pages" class="pages" aria-label="Страницы справочника"></nav>
+    </section>
+    <template id="form-venues">
+      <div class="filter-fields"></div>
+      <div class="edit-fields">
+          <label>Название<input name="name" required maxlength="150"></label>
+          <label>Адрес<input name="address" required maxlength="255"></label>
+          <label>Вместимость<input name="capacity" type="number" min="1" required></label>
+          <label>Путь к схеме<input name="seat_map" maxlength="255"></label>
+      </div>
+    </template>
+    <template id="form-seats">
+      <div class="filter-fields"><label>Площадка<select name="venue_id" data-source="venues"><option value="">Все</option></select></label></div>
+      <div class="edit-fields">
+          <label>Площадка<select name="venue_id" data-source="venues" required data-fixed><option value="">Выберите площадку</option></select></label>
+          <label>Ряд<input name="row_number" type="number" min="1" required></label>
+          <label>Номер места<input name="seat_number" type="number" min="1" required></label>
+          <label>Тип места<input name="seat_type" required maxlength="50"></label>
+      </div>
+    </template>
+    <template id="form-events">
+      <div class="filter-fields"><label>Площадка<select name="venue_id" data-source="venues"><option value="">Все</option></select></label>
+          <label class="check"><input name="upcoming" type="checkbox" value="true"> Только предстоящие</label></div>
+      <div class="edit-fields">
+          <label>Название<input name="name" required maxlength="200"></label>
+          <label>Дата и время<input name="event_date" type="datetime-local" step="1" required></label>
+          <label>Площадка<select name="venue_id" data-source="venues" required><option value="">Выберите площадку</option></select></label>
+      </div>
+    </template>
+    <template id="form-ticket-types">
+      <div class="filter-fields"><label>Мероприятие<select name="event_id" data-source="events"><option value="">Все</option></select></label></div>
+      <div class="edit-fields">
+          <label>Мероприятие<select name="event_id" data-source="events" required data-fixed><option value="">Выберите мероприятие</option></select></label>
+          <label>Тип места<input name="seat_type" required maxlength="50" data-fixed></label>
+          <label>Название<input name="name" required maxlength="100"></label>
+          <label>Цена, ₽<input name="price" type="number" min="0" max="99999999.99" step="0.01" required></label>
+      </div>
+    </template>
+    <template id="form-customers">
+      <div class="filter-fields"><label>ФИО или email<input name="search" type="search" maxlength="200"></label></div>
+      <div class="edit-fields">
+          <label>ФИО<input name="full_name" required maxlength="200"></label>
+          <label>Email<input name="email" type="email" required maxlength="150"></label>
+          <label>Телефон<input name="phone" type="tel" maxlength="30"></label>
+      </div>
+    </template>
+    <template id="form-tickets">
+      <div class="filter-fields"><label>Мероприятие<select name="event_id" data-source="events"><option value="">Все</option></select></label>
+          <label>Номер заказа<input name="order_id" type="number" min="1"></label>
+          <label>Статус<select name="status"><option value="">Все</option><option value="reserved">Зарезервирован</option><option value="sold">Продан</option><option value="cancelled">Отменён</option></select></label></div>
+      <div class="edit-fields">
+      </div>
+    </template>
+    <template id="form-bulk">
+      <div class="filter-fields"></div>
+      <div class="edit-fields">
+          <label>Площадка<select name="venue_id" data-source="venues" required><option value="">Выберите площадку</option></select></label>
+          <label>Первый ряд<input name="start_row" type="number" min="1" value="1" required></label>
+          <label>Количество рядов<input name="rows_count" type="number" min="1" max="500" required></label>
+          <label>Мест в ряду<input name="seats_per_row" type="number" min="1" max="500" required></label>
+          <label>Тип места<input name="seat_type" required maxlength="50"></label>
+      </div>
+    </template>
+  </main>
+</body>
+</html>

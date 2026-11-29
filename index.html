@@ -3,36 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14263b">
-  <meta name="description" content="Рабочее место кассира билетного агентства">
   <title>Афиша · Билетное агентство</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">К содержанию</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="#/events"><span class="brand-mark" aria-hidden="true"></span>Билетное агентство</a>
-      <nav aria-label="Основная навигация">
-        <a data-nav="events" href="#/events">Афиша</a>
-        <a data-nav="orders" href="#/orders">Заказы</a>
-      </nav>
-    </div>
-  </header>
-  <main class="shell" id="main" tabindex="-1">
-    <p class="loading" role="status">Загружаем интерфейс…</p>
-    <noscript><p class="notice error">Для работы с билетами включите JavaScript.</p></noscript>
-  </main>
-  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-description">
-    <form method="dialog">
-      <h2 id="confirm-title"></h2>
-      <p id="confirm-description"></p>
-      <div class="dialog-actions">
-        <button class="button secondary" value="back" autofocus>Назад</button>
-        <button class="button" id="confirm-action" value="accept"></button>
-      </div>
+  <header><nav class="wrap" aria-label="Основная навигация">
+    <a class="brand" href="index.html">Билетное агентство</a>
+    <a href="index.html">Афиша</a>
+    <a href="orders.html">Заказы</a>
+    <a href="admin.html">Администрирование</a>
+  </nav></header>
+  <main class="wrap">
+    <h1>Афиша</h1>
+    <form id="filters" class="filters" action="index.html" method="get">
+      <label>Площадка<select name="venue_id" id="venue"><option value="">Все площадки</option></select></label>
+      <label>Период<select name="upcoming"><option value="true">Предстоящие</option><option value="false">Все мероприятия</option></select></label>
+      <button>Применить</button>
     </form>
-  </dialog>
+    <p id="message" class="message" role="status">Загружаем афишу…</p>
+    <div id="events" class="cards"></div>
+    <nav id="pages" class="pages" aria-label="Страницы афиши"></nav>
+  </main>
 </body>
 </html>
