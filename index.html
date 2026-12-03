@@ -3,27 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Афиша · Билетное агентство</title>
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="app.js"></script>
+  <title>Билетное агентство</title>
+  <script type="module" src="/src/main.jsx"></script>
 </head>
 <body>
-  <header><nav class="wrap" aria-label="Основная навигация">
-    <a class="brand" href="index.html">Билетное агентство</a>
-    <a href="index.html">Афиша</a>
-    <a href="orders.html">Заказы</a>
-    <a href="admin.html">Администрирование</a>
-  </nav></header>
-  <main class="wrap">
-    <h1>Афиша</h1>
-    <form id="filters" class="filters" action="index.html" method="get">
-      <label>Площадка<select name="venue_id" id="venue"><option value="">Все площадки</option></select></label>
-      <label>Период<select name="upcoming"><option value="true">Предстоящие</option><option value="false">Все мероприятия</option></select></label>
-      <button>Применить</button>
-    </form>
-    <p id="message" class="message" role="status">Загружаем афишу…</p>
-    <div id="events" class="cards"></div>
-    <nav id="pages" class="pages" aria-label="Страницы афиши"></nav>
-  </main>
+  <div id="root"></div>
 </body>
 </html>
